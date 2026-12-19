@@ -30,17 +30,28 @@ Windows 桌面直播切片工具：**扫描录播 → 本地转写 → 弹幕/�
 
 ## 快速开始
 
-```powershell
-# 1. 代码
-git clone https://github.com/<you>/liveclip-desktop.git
-cd liveclip-desktop
+**推荐：一键安装（首次使用跑一次）**
 
-# 2. 依赖（建议虚拟环境）
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-# CUDA 版 torch（有 NVIDIA 显卡时）：
-# .\.venv\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cu128
+```powershell
+git clone https://github.com/yb13887/--.git
+cd --
+.\setup.cmd            # 或：powershell -ExecutionPolicy Bypass -File setup.ps1
+.\setup.cmd -Full      # 额外下载 Qwen3-ASR 1.7B（约 4.4GB）
 ```
+
+脚本会完成：创建 `.python` 虚拟环境 → 安装依赖（检测到 NVIDIA 显卡自动装 CUDA 版 torch）→ 下载 FFmpeg 到 `tools/ffmpeg` → 下载 Whisper / Qwen3-ASR 0.6B / 对齐模型 / 说话人模型到 `models/` → 创建桌面快捷方式。下载走 `hf-mirror.com`，失败自动切官方源。
+
+**手动安装（或想自己控制）**
+
+```powershell
+python -m venv .python
+.\.python\Scripts\pip install -r requirements.txt
+# 有 NVIDIA 显卡时：
+.\.python\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cu128
+.\.python\python.exe -X utf8 -m app.downloader
+```
+
+装完后也可以在程序里「设置 → 环境 / 首次安装」看到每项状态，缺什么点「一键下载缺失项」。
 
 ### 外部工具
 

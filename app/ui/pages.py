@@ -3843,6 +3843,7 @@ class SettingsPage(BasePage):
         bar.addStretch(1)
         bar.addWidget(save)
         lay.addLayout(bar)
+        lay.addWidget(self._build_env_group())
         lay.addStretch(1)
 
         # 除字幕相关控件外，滚轮一律不生效，避免误触改值
@@ -3936,6 +3937,68 @@ class SettingsPage(BasePage):
         d = QFileDialog.getExistingDirectory(self, "选择目录", edit.text())
         if d:
             edit.setText(d)
+
+    def _build_env_group(self) -> None:
+        from app import downloader as dl
+        box = QGroupBox("环境 / 首次安装")
+        lay = QVBoxLayout(box)
+        self.env_rows: dict[str, QLabel] = {}
+        form = QFormLayout()
+        for item in dl.check_env(self.cfg):
+            lab = QLabel("")
+            self.env_rows[item["key"]] = lab
+            form.addRow(item["label"], lab)
+        lay.addLayout(form)
+        row = QHBoxLayout()
+        self.inc17 = QCheckBox("同时下载 1.7B 模型（约 4.4GB，可选）")
+        row.addWidget(self.inc17)
+        row.addStretch(1)
+        self.btn_install = QPushButton("一键下载缺失项")
+        self.btn_install.setObjectName("Primary")
+        self.btn_install.clicked.connect(self.install_missing)
+        row.addWidget(self.btn_install)
+        lay.addLayout(row)
+        lay.addWidget(muted("下载走 hf-mirror，失败自动换官方源；FFmpeg 约 100MB，模型 3–8GB。", 11))
+        self.env_box = box
+        self._refresh_env()
+        return box
+
+    def _refresh_env(self) -> None:
+        from app import downloader as dl
+        for item in dl.check_env(self.cfg):
+            lab = self.env_rows.get(item["key"])
+            if lab is None:
+                continue
+            if item["ok"]:
+                lab.setText(f"✓ {item['detail']}")
+                lab.setStyleSheet("color:#178a3a;")
+            else:
+                lab.setText(f"✗ {item['detail']}")
+                lab.setStyleSheet("color:#c0392b;")
+
+    def install_missing(self) -> None:
+        from app import downloader as dl
+        missing = dl.missing_keys(self.cfg)
+        if not missing:
+            QMessageBox.information(self, "环境完整", "所有组件都已安装。")
+            return
+        full = self.inc17.isChecked()
+        self.btn_install.setEnabled(False)
+
+        def work(log, progress):
+            dl.install_all(self.cfg, full=full, log=log, progress=progress)
+            return dl.check_env(self.cfg)
+
+        def done(items):
+            self.btn_install.setEnabled(True)
+            self._refresh_env()
+            self.win.refresh_health()
+            self.win.log("环境安装完成，可关闭本页重新打开确认状态")
+
+        self.win.run_job(work, on_ok=done,
+                         on_fail=lambda m: (self.btn_install.setEnabled(False),
+                                            QMessageBox.warning(self, "安装失败", m)),
+                         label="安装缺失组件…")
 
     def collect(self) -> None:
         self.cfg.set("llm_base_url", self.base_edit.text().strip())
