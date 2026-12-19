@@ -16,7 +16,8 @@ from PySide6.QtWidgets import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.engine import Engine  # noqa: E402
-from app.store import Config  # noqa: E402
+from app.store import Config
+from app.version import APP_VERSION, UpdateInfo, check as check_update  # noqa: E402
 from app.theme import QSS  # noqa: E402
 from app.ui.pages import (  # noqa: E402
     CandidatesPage, ClipsPage, HotwordsPage, ProfilePage, PublishPage, ReviewPage,
@@ -76,7 +77,7 @@ class Job(QThread):
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("live-clip · 直播切片工作台")
+        self.setWindowTitle(f"live-clip · 直播切片工作台 v{APP_VERSION}")
         _icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-v2.ico"
         if _icon.is_file():
             self.setWindowIcon(QIcon(str(_icon)))
@@ -121,6 +122,15 @@ class MainWindow(QMainWindow):
         self.balance_btn.setToolTip("点击查询 DeepSeek 余额")
         self.balance_btn.clicked.connect(self.check_balance)
         sl.addWidget(self.balance_btn)
+
+        self.update_btn = QPushButton(f"版本 v{APP_VERSION}")
+        self.update_btn.setObjectName("BalanceChip")
+        self.update_btn.setCursor(Qt.PointingHandCursor)
+        self.update_btn.setToolTip("启动时会自动检查更新；点击可立即检查")
+        self.update_btn.clicked.connect(self._update_clicked)
+        sl.addWidget(self.update_btn)
+        self._update_job = None
+        self._update_info: UpdateInfo | None = None
         self._balance_job = None
 
         self.health = Badge("检查环境…", "idle")
@@ -154,6 +164,7 @@ class MainWindow(QMainWindow):
         self.log(f"配置：{self.cfg.path}")
         self.refresh_health()
         QTimer.singleShot(1500, self.check_balance)
+        QTimer.singleShot(2200, lambda: self.check_update(silent=True))
         QTimer.singleShot(300, self.open_last_project)
 
     # ---------- 基础 ----------
@@ -218,6 +229,49 @@ class MainWindow(QMainWindow):
             return
         self.set_project(project)
         self.log(f"已自动打开上次工程：{Path(path).parent.name}")
+
+    def check_update(self, silent: bool = False) -> None:
+        if self._update_job is not None and self._update_job.isRunning():
+            return
+        if not silent:
+            self.update_btn.setText(f"版本 v{APP_VERSION} 检查中…")
+
+        class _Job(QThread):
+            done = Signal(object)
+
+            def run(self):  # noqa: D401
+                try:
+                    self.done.emit(check_update(APP_VERSION))
+                except Exception as exc:  # noqa: BLE001
+                    self.done.emit(UpdateInfo(APP_VERSION, "", False, "", str(exc)))
+
+        job = _Job(self)
+        self._update_job = job
+        job.done.connect(self._update_done)
+        job.start()
+
+    def _update_done(self, info: UpdateInfo) -> None:
+        self._update_job = None
+        self._update_info = info
+        if info.has_new:
+            self.update_btn.setText(f"⬆ 新版本 v{info.latest}")
+            self.update_btn.setToolTip(
+                f"发现新版本 v{info.latest}（当前 v{info.current}），点击打开下载页")
+            self.log(f"发现新版本 v{info.latest}（当前 v{info.current}）：{info.url}")
+        else:
+            self.update_btn.setText(f"版本 v{APP_VERSION}")
+            self.update_btn.setToolTip(
+                "已是最新版本；点击可再次检查" if info.latest
+                else f"检查更新失败：{info.error}（点击重试）")
+
+    def _update_clicked(self) -> None:
+        info = self._update_info
+        if info and info.has_new:
+            from PySide6.QtGui import QDesktopServices
+            from PySide6.QtCore import QUrl
+            QDesktopServices.openUrl(QUrl(info.url))
+            return
+        self.check_update(silent=False)
 
     def check_balance(self) -> None:
         if self._balance_job is not None and self._balance_job.isRunning():
