@@ -55,7 +55,7 @@ try {
     $lnk.TargetPath = "wscript.exe"
     $lnk.Arguments = "`"$root\liveclip-silent.vbs`""
     $lnk.WorkingDirectory = $root
-    $lnk.IconLocation = "$root\assets\app-icon-v2.ico,0"
+    $lnk.IconLocation = "$root\assets\app-icon-youye.ico,0"
     $lnk.Save()
     Write-Host "已创建桌面快捷方式" -ForegroundColor Green
 } catch { Write-Host "桌面快捷方式创建失败（不影响使用）：$_" -ForegroundColor Yellow }

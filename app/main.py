@@ -78,7 +78,7 @@ class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle(f"柚叶切片台 v{APP_VERSION}")
-        _icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-v2.ico"
+        _icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-youye.ico"
         if _icon.is_file():
             self.setWindowIcon(QIcon(str(_icon)))
         self.resize(1280, 820)
@@ -329,7 +329,7 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             pass
     app = QApplication(sys.argv)
-    icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-v2.ico"
+    icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-youye.ico"
     if icon.is_file():
         app.setWindowIcon(QIcon(str(icon)))
     app.setApplicationName("柚叶切片台")
