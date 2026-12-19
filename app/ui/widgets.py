@@ -118,7 +118,7 @@ class CheckTable(QTableWidget):
 
 def muted(text: str, size: int = 11) -> QLabel:
     lab = QLabel(text)
-    lab.setStyleSheet(f"color:#8b98a9; font-size:{size}px;")
+    lab.setStyleSheet(f"color:#9A917F; font-size:{size}px;")
     return lab
 
 
@@ -162,7 +162,7 @@ class ColorButton(QPushButton):
 
 
 def dim_color() -> QColor:
-    return QColor("#8b98a9")
+    return QColor("#9A917F")
 
 
 class SubtitlePreview(QWidget):
@@ -340,7 +340,7 @@ class _CloseButton(QWidget):
         from PySide6.QtGui import QColor, QPainter, QPen
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        pen = QPen(QColor("#dc2626" if self._hover else "#8894a8"))
+        pen = QPen(QColor("#B45A5A" if self._hover else "#C9BFAE"))
         pen.setWidthF(1.6)
         pen.setCapStyle(Qt.RoundCap)
         p.setPen(pen)
@@ -360,7 +360,7 @@ class _Chip(QWidget):
         lay.setSpacing(4)
         label = QLabel(text)
         label.setStyleSheet(
-            "QLabel { color:#1d4ed8; background: transparent; border: 0; font-size:12px; }")
+            "QLabel { color:#3F6E66; background: transparent; border: 0; font-size:12px; }")
         label.setMinimumWidth(label.fontMetrics().horizontalAdvance(text) + 4)
         close = _CloseButton()
         close.clicked.connect(lambda: self.removed.emit(self.text))
@@ -369,7 +369,7 @@ class _Chip(QWidget):
         self.setObjectName("TagChip")
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.setStyleSheet(
-            "#TagChip { background:#eef3ff; border:1px solid #c7d7f5; border-radius:10px; }")
+            "#TagChip { background:#EAF2EE; border:1px solid #C9DDD5; border-radius:10px; }")
 
 
 class _TagField(QWidget):
@@ -470,7 +470,7 @@ class _TagField(QWidget):
             elif event.type() == QEvent.MouseMove and self._drag_from >= 0:
                 if (event.globalPosition().toPoint() - self._drag_start).manhattanLength() > 10:
                     obj.setStyleSheet(
-                        "#TagChip { background:#dbeafe; border:1px dashed #2563eb; border-radius:10px; }")
+                        "#TagChip { background:#DDEBE5; border:1px dashed #86AEA4; border-radius:10px; }")
             elif event.type() == QEvent.MouseButtonRelease and self._drag_from >= 0:
                 target = self._chip_index_at(event.globalPosition().toPoint())
                 src = self._drag_from
@@ -542,8 +542,8 @@ class _TagField(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         focused = self.edit.hasFocus()
-        p.setPen(QPen(QColor("#2563eb" if focused else "#d5deea"), 1.4))
-        p.setBrush(QColor("#ffffff"))
+        p.setPen(QPen(QColor("#86AEA4" if focused else "#DDD3C0"), 1.4))
+        p.setBrush(QColor("#FFFDF8"))
         p.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 8, 8)
         p.end()
 
@@ -741,7 +741,7 @@ class PortraitPreview(QWidget):
             if not bg.isNull():
                 p.drawPixmap(self.rect(), bg)
             else:
-                p.fillRect(self.rect(), QColor("#eef2f7"))
+                p.fillRect(self.rect(), QColor("#F8F3E8"))
             video = self.rect().adjusted(0, 0, -(w - fg_w), 0)
             p.fillRect(video, QColor(20, 26, 38, 200))
             p.setPen(QPen(QColor(255, 255, 255, 60), 1))

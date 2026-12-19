@@ -31,7 +31,7 @@ class LoginDialog(QDialog):
         self.qr = QLabel("正在获取二维码…")
         self.qr.setAlignment(Qt.AlignCenter)
         self.qr.setFixedSize(280, 280)
-        self.qr.setStyleSheet("QLabel { background:#ffffff; border:1px solid #dfe4ea; border-radius:8px; }")
+        self.qr.setStyleSheet("QLabel { background:#ffffff; border:1px solid #E7DFD0; border-radius:8px; }")
         lay.addWidget(self.qr, 0, Qt.AlignHCenter)
 
         self.status = muted("请用哔哩哔哩客户端扫码", 12)

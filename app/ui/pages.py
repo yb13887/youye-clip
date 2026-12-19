@@ -959,7 +959,7 @@ class CandidatesPage(BasePage):
 
         def done(n: int) -> None:
             self.btn_diar.setEnabled(True)
-            palette = ["#FF6B6B", "#4D96FF", "#6BCB77", "#FFB84D", "#B266FF", "#00C2A8"]
+            palette = ["#D98C8C", "#8FA9C2", "#9DBF9E", "#E0B67F", "#B39BC8", "#7FB3AA"]
             speakers = {}
             for i in range(max(1, int(n))):
                 speakers[i] = {"name": f"说话人{i + 1}", "color": palette[i % len(palette)]}
@@ -1746,7 +1746,7 @@ class PublishPage(BasePage):
         self.cover_label.setFixedSize(240, 180)
         self.cover_label.setAlignment(Qt.AlignCenter)
         self.cover_label.setStyleSheet(
-            "QLabel { background:#f1f4f8; border:1px dashed #c9d2dd; color:#8b98a9; font-size:11px; }")
+            "QLabel { background:#F8F3E8; border:1px dashed #DDD3C0; color:#9A917F; font-size:11px; }")
         ch.addWidget(self.cover_label)
         right = QVBoxLayout()
         btn_cover = QPushButton("编辑封面…")
@@ -2309,7 +2309,7 @@ class PublishPage(BasePage):
     def _show_cover(self, path: Path) -> None:
         self.cover_path = Path(path)
         pm = QPixmap(str(path)).scaled(240, 180, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        self.cover_label.setStyleSheet("QLabel { background:#ffffff; border:1px solid #c9d2dd; }")
+        self.cover_label.setStyleSheet("QLabel { background:#FFFDF8; border:1px solid #DDD3C0; }")
         self.cover_label.setPixmap(pm)
     # ---------- 批量 ----------
     def _cover_source(self, clip: dict) -> tuple[Path, float, float | None]:
@@ -2599,8 +2599,8 @@ class PublishPage(BasePage):
                 btn.setCursor(Qt.PointingHandCursor)
                 btn.setFixedHeight(26)
                 btn.setStyleSheet(
-                    "QPushButton { border:1px solid #d5deea; border-radius:13px; padding:2px 10px;"
-                    " background:#f7f9fc; color:#3b4a63; font-size:12px; }"
+                    "QPushButton { border:1px solid #DDD3C0; border-radius:13px; padding:2px 10px;"
+                    " background:#F8F3E8; color:#46544F; font-size:12px; }"
                     "QPushButton:hover { background:#eef3ff; border-color:#2563eb; color:#1d4ed8; }")
                 btn.clicked.connect(lambda _=False, t=tag: self.tags_input.add_tag(t))
                 self.lib_flow.addWidget(btn)
@@ -2608,7 +2608,7 @@ class PublishPage(BasePage):
         manage.setCursor(Qt.PointingHandCursor)
         manage.setFixedHeight(26)
         manage.setStyleSheet(
-            "QPushButton { border:1px dashed #c9d2dd; border-radius:13px; padding:2px 10px;"
+            "QPushButton { border:1px dashed #C9DDD5; border-radius:13px; padding:2px 10px;"
             " background:transparent; color:#5b6b85; font-size:12px; }")
         manage.clicked.connect(self.manage_tag_lib)
         self.lib_flow.addWidget(manage)
