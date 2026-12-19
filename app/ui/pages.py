@@ -3965,7 +3965,11 @@ class SettingsPage(BasePage):
 
     def _refresh_env(self) -> None:
         from app import downloader as dl
-        for item in dl.check_env(self.cfg):
+        items = dl.check_env(self.cfg)
+        have17 = any(i["key"] == "qwen17" and i["ok"] for i in items)
+        if hasattr(self, "inc17"):
+            self.inc17.setVisible(not have17)
+        for item in items:
             lab = self.env_rows.get(item["key"])
             if lab is None:
                 continue

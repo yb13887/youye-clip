@@ -49,8 +49,12 @@ def check_env(cfg) -> list[dict]:
          "detail": "可用" if any((q06 / n).is_file() for n in ("model.safetensors", "model.safetensors.index.json")) else f"缺少：{q06}", "path": str(q06)},
         {"key": "aligner", "label": "强制对齐 0.6B", "ok": any((aligner / n).is_file() for n in ("model.safetensors", "model.safetensors.index.json")),
          "detail": "可用" if any((aligner / n).is_file() for n in ("model.safetensors", "model.safetensors.index.json")) else f"缺少：{aligner}", "path": str(aligner)},
-        {"key": "qwen17", "label": "Qwen3-ASR 1.7B（可选）", "ok": any((ROOT / "models" / "qwen3-asr-1.7b").glob("*.safetensors")),
-         "detail": "可选", "path": str(ROOT / "models" / "qwen3-asr-1.7b")},
+        {"key": "qwen17", "label": "Qwen3-ASR 1.7B（可选）",
+         "ok": any((ROOT / "models" / "qwen3-asr-1.7b").glob("*.safetensors")),
+         "detail": ("已安装" if any((ROOT / "models" / "qwen3-asr-1.7b").glob("*.safetensors"))
+                    else "未安装（可选，约 4.4GB，需要在下面勾选才会下载）"),
+         "optional": True,
+         "path": str(ROOT / "models" / "qwen3-asr-1.7b")},
         {"key": "diar", "label": "说话人分离模型", "ok": (DIAR_DIR / "segmentation.onnx").is_file() and (DIAR_DIR / "embedding.onnx").is_file(),
          "detail": "可用" if (DIAR_DIR / "segmentation.onnx").is_file() and (DIAR_DIR / "embedding.onnx").is_file() else "缺少（34MB）", "path": str(DIAR_DIR)},
         {"key": "vlc", "label": "VLC 预览（可选）", "ok": (vlc / "libvlc.dll").is_file() or (system_vlc / "libvlc.dll").is_file(),
@@ -60,7 +64,8 @@ def check_env(cfg) -> list[dict]:
 
 
 def missing_keys(cfg) -> list[str]:
-    return [i["key"] for i in check_env(cfg) if not i["ok"]]
+    """缺少的必需组件（可选模型不计入，避免勾选框没开也提示要下载）。"""
+    return [i["key"] for i in check_env(cfg) if not i["ok"] and not i.get("optional")]
 
 
 def _download_file(url: str, dest: Path, log=print, label: str = "") -> None:
