@@ -1,0 +1,33 @@
+# 本地环境与运行产物（体积大，不进仓库）
+.python/
+.venv/
+models/
+runs/
+tools/vlc/
+tools/ffmpeg/
+
+# 登录凭据与备份（绝对不要提交）
+cookies*.json
+accounts/
+download.log
+*.part
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# ����һ���Խű�
+tools/finish_batch.py
+tools/adopt_orphans.py
+tools/test_cut_ranges.py
+tools/semantic_run.py
+_*.py
+

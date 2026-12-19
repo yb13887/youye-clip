@@ -1,0 +1,21 @@
+# 界面
+PySide6>=6.12
+
+# 转写 / 对齐 / 说话人分离
+faster-whisper>=1.2
+qwen-asr>=0.0.6
+sherpa-onnx>=2.0
+
+# 本地推理（Qwen3-ASR / Whisper 走 CUDA 时需要 GPU 版 torch）
+# 例：pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.5
+
+# 网络 / 工具
+httpx>=0.28
+requests>=2.31
+qrcode>=7.4
+pillow>=10
+numpy>=1.26
+
+# 投稿 CLI（提供 biliup 命令）
+biliup==1.2.2
