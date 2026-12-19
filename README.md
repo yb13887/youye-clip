@@ -1,4 +1,4 @@
-# live-clip 直播切片工作台（桌面版）
+# 柚叶切片台（live-clip 桌面版）
 
 Windows 桌面直播切片工具：**扫描录播 → 本地转写 → 弹幕/台词找高光 → 语义选片 → 审核 → 切片烧字幕 → 投稿 B 站**。
 用 PySide6 写的独立桌面程序，不依赖浏览器、不依赖 Codex CLI。
@@ -33,8 +33,8 @@ Windows 桌面直播切片工具：**扫描录播 → 本地转写 → 弹幕/�
 **推荐：一键安装（首次使用跑一次）**
 
 ```powershell
-git clone https://github.com/yb13887/--.git
-cd --
+git clone https://github.com/yb13887/youye-clip.git
+cd youye-clip
 .\setup.cmd            # 或：powershell -ExecutionPolicy Bypass -File setup.ps1
 .\setup.cmd -Full      # 额外下载 Qwen3-ASR 1.7B（约 4.4GB）
 ```
@@ -98,7 +98,7 @@ python -m venv .python
 ## 目录
 
 ```
-liveclip-desktop/
+youye-clip/
 ├─ app/
 │   ├─ main.py        窗口、任务线程
 │   ├─ engine.py      FFmpeg / 弹幕 / 转写 / 候选 / 切片 / ASS

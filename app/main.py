@@ -1,4 +1,4 @@
-"""live-clip 桌面版入口。"""
+"""柚叶切片台 桌面版入口。"""
 from __future__ import annotations
 
 import json
@@ -77,7 +77,7 @@ class Job(QThread):
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle(f"live-clip · 直播切片工作台 v{APP_VERSION}")
+        self.setWindowTitle(f"柚叶切片台 v{APP_VERSION}")
         _icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-v2.ico"
         if _icon.is_file():
             self.setWindowIcon(QIcon(str(_icon)))
@@ -100,7 +100,7 @@ class MainWindow(QMainWindow):
         side.setFixedWidth(190)
         sl = QVBoxLayout(side)
         sl.setContentsMargins(14, 18, 14, 14)
-        title = QLabel("live-clip")
+        title = QLabel("柚叶切片台")
         title.setObjectName("Brand")
         sub = QLabel("直播切片工作台")
         sub.setObjectName("BrandSub")
@@ -325,14 +325,14 @@ def main() -> int:
         try:
             import ctypes
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-                "LiveClip.Desktop.App")
+                "YouYe.Clip.Desktop.App")
         except Exception:  # noqa: BLE001
             pass
     app = QApplication(sys.argv)
     icon = Path(__file__).resolve().parents[1] / "assets" / "app-icon-v2.ico"
     if icon.is_file():
         app.setWindowIcon(QIcon(str(icon)))
-    app.setApplicationName("live-clip")
+    app.setApplicationName("柚叶切片台")
     app.setStyle("Fusion")
     app.setFont(QFont("Microsoft YaHei UI", 9))
     app.setStyleSheet(QSS)

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import httpx
 
 APP_VERSION = "1.0.0"
-UPDATE_REPO = "yb13887/--"
+UPDATE_REPO = "yb13887/youye-clip"
 RELEASES_URL = f"https://github.com/{UPDATE_REPO}/releases"
 REPO_URL = f"https://github.com/{UPDATE_REPO}"
 
