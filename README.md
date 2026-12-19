@@ -5,6 +5,14 @@ Windows 桌面直播切片工具：**扫描录播 → 本地转写 → 弹幕/�
 
 ![任务页](docs/page-task.png)
 
+| 候选 | 发布 |
+|---|---|
+| ![候选页](docs/page-candidates.png) | ![发布页](docs/page-publish.png) |
+| **成片** | **设置** |
+| ![成片页](docs/page-clips.png) | ![设置页](docs/page-settings.png) |
+
+> 更多页面截图见 [`docs/`](docs/)（审核、画像、热词等）。
+
 ## 功能
 
 - **本地转写**：faster-whisper（large-v3-turbo）或 Qwen3-ASR（0.6B / 1.7B，可加速对齐），词级时间码

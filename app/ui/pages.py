@@ -88,6 +88,11 @@ class TaskPage(BasePage):
         lay.addLayout(top)
 
         self.table = DataTable(["文件", "时长", "弹幕", "大小", "目录"])
+        self.table.setColumnWidth(0, 340)
+        self.table.setColumnWidth(1, 80)
+        self.table.setColumnWidth(2, 56)
+        self.table.setColumnWidth(3, 86)
+        self.table.horizontalHeader().setSectionResizeMode(4, QHeaderView.Stretch)
         self.table.doubleClicked.connect(lambda _: self.analyze())
         lay.addWidget(self.table, 1)
 
